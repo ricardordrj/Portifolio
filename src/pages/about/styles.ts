@@ -1,12 +1,9 @@
 import styled, { keyframes } from "styled-components";
 
 const blink = keyframes`
-  50% {color: ${({ theme }) => theme.colors.black};}
-  50% {color: ${({ theme }) =>
-    theme.colors.coral};text-shadow: ${({ theme }) =>
+  50% {color: ${({ theme }) => theme.colors.coral};text-shadow: ${({ theme }) =>
   theme.colors.coral} 1px 4px 5px;}
-  100% {color: ${({ theme }) =>
-    theme.colors.text};text-shadow: ${({ theme }) =>
+  100% {color: ${({ theme }) => theme.colors.text};text-shadow: ${({ theme }) =>
   theme.colors.text} 1px 1px 6px;}
 `;
 
@@ -50,6 +47,9 @@ export const UserInfoBox = styled.div`
       padding: 2px 6px;
       border-radius: 4px;
     }
+  }
+  .buttonLink {
+    margin-top: 1rem;
   }
 `;
 

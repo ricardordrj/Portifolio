@@ -1,6 +1,7 @@
 import type { NextPage } from "next";
+import Link from "next/link";
 import BaseLayout from "@/templates/baseLayout";
-import { AvatarImage } from "@/components";
+import { AvatarImage, Button } from "@/components";
 import {
   AboutWrapper,
   UserInfoBox,
@@ -26,6 +27,14 @@ const About: NextPage<User> = (user) => (
           <p>
             Usuário: <span>{user.login}</span>
           </p>
+          <Link
+            className="buttonLink"
+            href="/runaway-button"
+            passHref
+            legacyBehavior
+          >
+            <Button className="buttonLink" label="Vamos jogar um jogo?" />
+          </Link>
           <CyberpunkText>
             <p>
               ///start_transmission/// Lethal protocol activated. Sentient AIs

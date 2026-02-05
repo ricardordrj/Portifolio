@@ -19,6 +19,7 @@ const flicker = keyframes`
 
 export const ErrorWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100vh;
@@ -32,6 +33,7 @@ export const ErrorMessage = styled.div`
   border: 2px solid ${({ theme }) => theme.colors.coral};
   padding: 2rem 4rem;
   box-shadow: 0 0 20px ${({ theme }) => theme.colors.coral};
+  margin-top: 2rem;
 
   h1 {
     font-size: 6rem;
