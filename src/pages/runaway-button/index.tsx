@@ -74,9 +74,9 @@ const RunawayButtonPage: NextPage = () => {
     gameStatus === "running" ? "/luizboca.gif" : "/luizboca.jpeg";
 
   return (
-    <BaseLayout title="Botão Fujão">
+    <BaseLayout title="none">
       <GameWrapper>
-        <Title>bora jogar um mini game meo</Title>
+        <Title>Bora jogar um mini game, meo?</Title>
         <Image src={imageSrc} alt="game gif" width={200} height={200} />
         <ButtonWrapper>
           {gameStatus === "running" ? (

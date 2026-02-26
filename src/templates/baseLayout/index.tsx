@@ -1,26 +1,52 @@
 import React from "react";
 import Link from "next/link";
 import { BlackBox, Wrapper } from "./styles";
-import { theme } from "../../../styles/theme";
-import { ThemeProvider } from "../../../styles/styled-components";
-import { GlobalStyles } from "../../../styles/global";
+import { theme } from "@/styles/theme";
+import { ThemeProvider } from "@/styles/styled-components";
+import { GlobalStyles } from "@/styles/global";
 
 interface LayoutProps {
+  /**
+   * Título da página que aparece no header.
+   * Se não for fornecido, o header não é exibido.
+   */
   title?: string;
+  /**
+   * Define se o título padrão deve ser exibido no header.
+   * Valor padrão: true
+   */
+  defaultTitle?: boolean;
+  /**
+   * Conteúdo principal do layout.
+   * Geralmente são os componentes da página.
+   */
   children: React.ReactNode;
 }
 
-const BaseLayout = ({ title, children }: LayoutProps) => (
+/**
+ * Layout base do site.
+ *
+ * - Fornece tema e estilos globais.
+ * - Inclui header, main e footer.
+ * - Usa `defaultTitle` para mostrar o título padrão.
+ * - O `title` tem prioridade
+ *
+ * @param {LayoutProps} props Propriedades do componente
+ * @returns JSX.Element
+ */
+const BaseLayout = ({ title, defaultTitle = false, children }: LayoutProps) => (
   <ThemeProvider theme={theme}>
     <GlobalStyles />
     <Wrapper role="root">
       <BlackBox data-testid="parent">
         <header>
-          <h1>
-            <Link href="/">
-              {title ? title : `⌈ Wired Site For Weird People ⌋`}
-            </Link>
-          </h1>
+          {defaultTitle && (
+            <h1>
+              <Link href="/">
+                {title ? `⌈ ${title} ⌋` : `⌈ Wired Site For Weird People ⌋`}
+              </Link>
+            </h1>
+          )}
         </header>
         <main data-testid="children">{children}</main>
         <footer>

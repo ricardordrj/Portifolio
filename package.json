@@ -9,7 +9,7 @@
     "test": "jest --watch",
     "lint": "next lint",
     "prettier": "prettier --write",
-    "storybook": "start-storybook -p 6006",
+    "storybook": "sook -p 6006",
     "build-storybook": "build-storybook"
   },
   "dependencies": {
@@ -17,6 +17,10 @@
     "next": "12.2.3",
     "react": "18.2.0",
     "react-dom": "18.2.0",
+    "react-loader-spinner": "^8.0.2",
+    "react-markdown": "^10.1.0",
+    "react-spinners": "^0.17.0",
+    "remark-gfm": "^4.0.1",
     "styled-components": "^5.3.5"
   },
   "devDependencies": {
