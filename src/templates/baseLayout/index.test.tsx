@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import BaseLayout from ".";
 
 const strTitle = "hello world!";
-const BaseLayoutComponent = (str: string | null) => (
-  <BaseLayout title={str || ""}>
+const BaseLayoutComponent = (str: string | null, defaultTitle = true) => (
+  <BaseLayout title={str || ""} defaultTitle={defaultTitle}>
     <p>children</p>
   </BaseLayout>
 );
@@ -11,7 +11,7 @@ const BaseLayoutComponent = (str: string | null) => (
 describe("BaseLayout", () => {
   it("Render title when passed", () => {
     render(BaseLayoutComponent(strTitle));
-    expect(screen.getByText(strTitle)).toBeInTheDocument();
+    expect(screen.getByText(`⌈ ${strTitle} ⌋`)).toBeInTheDocument();
   });
 
   it("Render default title when not passed", () => {
@@ -34,5 +34,10 @@ describe("BaseLayout", () => {
     expect(root).toContainElement(parent);
     expect(parent).toContainElement(child);
     expect(child).not.toContainElement(parent);
+  });
+
+  it("Should not render title when defaultTitle is false", () => {
+    render(BaseLayoutComponent(strTitle, false));
+    expect(screen.queryByText(`⌈ ${strTitle} ⌋`)).not.toBeInTheDocument();
   });
 });

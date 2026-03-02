@@ -1,11 +1,17 @@
+import Head from "next/head";
 import React from "react";
-import Link from "next/link";
 import { BlackBox, Wrapper } from "./styles";
 import { theme } from "@/styles/theme";
 import { ThemeProvider } from "@/styles/styled-components";
 import { GlobalStyles } from "@/styles/global";
+import Menu from "@/components/Menu";
+import Link from "next/link";
 
 interface LayoutProps {
+  /**
+   * Título da página que aparece na aba do navegador.
+   */
+  headTitle?: string;
   /**
    * Título da página que aparece no header.
    * Se não for fornecido, o header não é exibido.
@@ -34,9 +40,17 @@ interface LayoutProps {
  * @param {LayoutProps} props Propriedades do componente
  * @returns JSX.Element
  */
-const BaseLayout = ({ title, defaultTitle = false, children }: LayoutProps) => (
+const BaseLayout = ({
+  headTitle,
+  title,
+  defaultTitle = false,
+  children,
+}: LayoutProps) => (
   <ThemeProvider theme={theme}>
     <GlobalStyles />
+    <Head>
+      <title>{headTitle || "Ricardo's Portifolio"}</title>
+    </Head>
     <Wrapper role="root">
       <BlackBox data-testid="parent">
         <header>
@@ -47,28 +61,11 @@ const BaseLayout = ({ title, defaultTitle = false, children }: LayoutProps) => (
               </Link>
             </h1>
           )}
+          <Menu />
         </header>
         <main data-testid="children">{children}</main>
         <footer>
-          <nav>
-            <ul>
-              <Link href="/">
-                <a>
-                  <li>Home</li>
-                </a>
-              </Link>
-              <Link href="/about">
-                <a>
-                  <li>About</li>
-                </a>
-              </Link>
-              <Link href="/gallery">
-                <a>
-                  <li>Gallery</li>
-                </a>
-              </Link>
-            </ul>
-          </nav>
+          
         </footer>
       </BlackBox>
     </Wrapper>

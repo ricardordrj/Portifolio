@@ -79,12 +79,19 @@ const space = [
   "9.6rem",
 ];
 
+const layers = {
+  base: 1,
+  menu: 2,
+  overlay: 3,
+};
+
 export interface StyleClosetTheme {
   breakpoints: string[];
   fontSizes: string[];
   space: string[];
   colors: { [key in keyof typeof colors]: string };
   secondaryColors: { [key in keyof typeof secondaryColors]: string };
+  layers: Record<string, number>;
 }
 
 const theme: StyleClosetTheme = {
@@ -93,6 +100,7 @@ const theme: StyleClosetTheme = {
   space,
   colors,
   secondaryColors,
+  layers,
 };
 
 export { theme };
